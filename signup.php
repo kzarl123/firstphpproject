@@ -82,7 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <ul class="navbar-nav">
                 <li class="nav-item"><a class="nav-link text-white" href="home.html">Home</a></li>
                 <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="https://www.facebook.com/kzarlemmanuelle.oria/" target="_blank">Contact us</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="https://www.google.com/imgres?q=monkey&imgurl=https%3A%2F%2Fmedia.newyorker.com%2Fphotos%2F59095bb86552fa0be682d9d0%2Fmaster%2Fw_2560%252Cc_limit%2FMonkey-Selfie.jpg&imgrefurl=https%3A%2F%2Fwww.newyorker.com%2Fnews%2Fdaily-comment%2Fmonkey-see-monkey-click&docid=v_PSyetucon13M&tbnid=UTkpTzwauE_9IM&vet=12ahUKEwjC1fDxo5yQAxXGcfUHHedCIIoQM3oECBgQAA..i&w=640&h=961&hcb=2&ved=2ahUKEwjC1fDxo5yQAxXGcfUHHedCIIoQM3oECBgQAA" target="_blank">Contact us</a></li>
             </ul>
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link text-white" href="login.php">Log In</a></li>
