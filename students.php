@@ -29,20 +29,45 @@ $dbcon->close();
     <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
     <style>
         body {
-            background: url('fblogo.png') no-repeat center center fixed;
-            background-size: 70%;
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
             background-color: rgb(255, 255, 255);
+            margin: 0;
+            padding: 0;
         }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
         .welcome {
             margin-top: 20px;
             text-align: center;
         }
+
         .table-container {
-            background-color: rgba(114, 114, 114, 0.9);
-            padding: 20px;
+            background-color: rgba(118, 118, 118, 0.4);
+            padding: 25px;
             border-radius: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             margin-top: 40px;
+        }
+
+        .nav-link {
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
         }
     </style>
 </head>
@@ -50,24 +75,31 @@ $dbcon->close();
     <nav class="navbar navbar-expand-sm bg-dark">
         <div class="container-fluid">     
             <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link text-white" href="students.php">Home</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="https://www.facebook.com/kzarlemmanuelle.oria/">Contact us</a></li>
+                <li class="nav-item">
+                    <a class="nav-link bg-secondary text-white rounded px-3" href="students.php"><b>Home</b></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="https://www.facebook.com/kzarlemmanuelle.oria/" target="_blank">Contact us</a>
+                </li>
             </ul>
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link text-white" href="login.php">Log In</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="signup.php">Sign Up</a></li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="login.php" onclick="return confirm('Are you sure you want to log out?');">Log Out</a>
+                </li>
             </ul>
         </div>
     </nav>
 
     <div class="welcome">
-        <h4>Hi <?php echo htmlspecialchars($_SESSION['username']); ?></h4>
+        <h4 class="text-white">Hi <?php echo htmlspecialchars($_SESSION['username']); ?></h4>
     </div>
 
     <div class="container table-container">
         <div class="table-responsive">
-            <table class="table table-bordered table-striped bg-white">
+            <table class="table table-bordered table-striped">
                 <thead class="table-dark">
                     <tr>
                         <th>ID</th>
