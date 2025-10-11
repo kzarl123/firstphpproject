@@ -15,8 +15,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->bind_param("sss", $username, $password, $fullName);
 
     if ($stmt->execute()) {
-        $message = "<div class='alert alert-success text-center'>Signup successful!</div>";
-        // Optional: header("Location: login.php"); exit();
+        $message = "<div class='alert alert-success text-center'>Signup successful! Redirecting...</div>";
+        header("refresh:2;url=login.php");
     } else {
         $message = "<div class='alert alert-danger text-center'>Error: " . $stmt->error . "</div>";
     }
@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign up</title>
+    <title>Sign Up</title>
     <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
     <style>
         body {
@@ -54,16 +54,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 75vh;
-            max-width: 400px;
-            background-color: rgba(136, 136, 136, 0.4);
-            margin-top: 40px;
+            min-height: 80vh;
+        }
+
+        .card {
+            background-color: rgba(139, 139, 139, 0.4);
             border-radius: 20px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             padding: 30px;
+            width: 100%;
+            max-width: 420px;
         }
 
-        input.form-control {
+        .form-control {
             padding: 6px 10px;
             font-size: 14px;
         }
@@ -71,6 +74,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .nav-link:hover, .btn:hover {
             opacity: 0.85;
             transition: all 0.3s ease;
+        }
+
+        .position-relative span {
+            cursor: pointer;
         }
     </style>
 </head>
@@ -92,32 +99,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php if (isset($message)) echo $message; ?>
 
     <div class="container">
-        <form action="signup.php" method="post"> 
-            <div class="form-group mb-3">
-                <label class="text-white"><b>Username</b></label>
-                <input type="text" name="username" class="form-control" placeholder="Username" required>
-            </div>
-            <div class="form-group mb-3">
-                <label class="text-white"><b>Password</b></label>
-                <input type="password" name="password" class="form-control" placeholder="Password" required>
-            </div>
-            <div class="form-group mb-3">
-                <label class="text-white"><b>First Name</b></label>
-                <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
-            </div>
-            <div class="form-group mb-3">
-                <label class="text-white"><b>Middle Name</b></label>
-                <input type="text" name="middle_name" class="form-control" placeholder="Middle Name">
-            </div>
-            <div class="form-group mb-4">
-                <label class="text-white"><b>Last Name</b></label>
-                <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
-            </div>
-            <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-dark"><b>Submit</b></button>
-                <a class="btn btn-light" href="signup.php">Cancel</a>
-            </div>
-        </form>
+        <div class="card">
+            <h4 class="text-center mb-4 text-white">Create Account</h4>
+            <form action="signup.php" method="post">
+                <div class="form-group mb-3">
+                    <label class="text-white"><b>Username</b></label>
+                    <input type="text" name="username" class="form-control" placeholder="Username" required>
+                </div>
+                <div class="form-group mb-3 position-relative">
+                    <label class="text-white"><b>Password</b></label>
+                    <input type="password" name="password" id="password" class="form-control pe-5" placeholder="Password" required>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="text-white"><b>First Name</b></label>
+                    <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="text-white"><b>Middle Name</b></label>
+                    <input type="text" name="middle_name" class="form-control" placeholder="Middle Name">
+                </div>
+                <div class="form-group mb-4">
+                    <label class="text-white"><b>Last Name</b></label>
+                    <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-dark"><b>Submit</b></button>
+                    <a class="btn btn-outline-light" href="signup.php">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
-</body>
-</html>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('
