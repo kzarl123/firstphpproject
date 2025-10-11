@@ -37,7 +37,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         body {
             background: url('bg.jpg') no-repeat center center fixed;
             background-size: cover;
-            background-color: rgb(255, 255, 255);
             margin: 0;
             padding: 0;
         }
@@ -67,7 +66,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         input.form-control {
             padding: 6px 10px;
             font-size: 14px;
-            height: auto;
         }
 
         .nav-link:hover, .btn:hover {
